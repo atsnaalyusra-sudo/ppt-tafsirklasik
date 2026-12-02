@@ -1,0 +1,2074 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moderasi Beragama | Tafsir Jalalain</title>
+
+<style>
+
+/* Font HYWenHei khusus untuk judul utama */
+@font-face {
+    font-family: "HYWenHei";
+    src: url("zhcn.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #071c38;
+    color: #f8fbff;
+    overflow: hidden;
+}
+
+/* BACKGROUND BIRU BERGERAK */
+.latar {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    background: linear-gradient(
+        125deg,
+        #071c38,
+        #103d70,
+        #176a94,
+        #102e59,
+        #071c38
+    );
+    background-size: 300% 300%;
+    animation: gradasi 18s ease infinite;
+}
+
+.cahaya {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(8px);
+    opacity: 0.35;
+    animation: melayang 15s ease-in-out infinite alternate;
+}
+
+.cahaya.satu {
+    width: 340px;
+    height: 340px;
+    background: #5edcff;
+    top: -100px;
+    left: -70px;
+}
+
+.cahaya.dua {
+    width: 420px;
+    height: 420px;
+    background: #526eff;
+    right: -130px;
+    bottom: -150px;
+    animation-delay: -5s;
+}
+
+.cahaya.tiga {
+    width: 240px;
+    height: 240px;
+    background: #8cecff;
+    top: 45%;
+    left: 48%;
+    animation-delay: -9s;
+}
+
+/* BINTANG DAN PARTIKEL */
+.partikel {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.bintang {
+    position: absolute;
+    color: #ffe7a0;
+    font-size: 15px;
+    opacity: 0.65;
+    animation: kedip 3s ease-in-out infinite alternate,
+               naikTurun 6s ease-in-out infinite;
+}
+
+.b1 { top: 15%; left: 15%; animation-delay: 0s; }
+.b2 { top: 24%; left: 82%; animation-delay: 1s; font-size: 22px; }
+.b3 { top: 75%; left: 12%; animation-delay: 2s; }
+.b4 { top: 82%; left: 76%; animation-delay: 0.5s; font-size: 20px; }
+.b5 { top: 45%; left: 91%; animation-delay: 1.5s; }
+.b6 { top: 66%; left: 62%; animation-delay: 2.5s; }
+.b7 { top: 12%; left: 58%; animation-delay: 1.2s; }
+.b8 { top: 88%; left: 43%; animation-delay: 0.8s; }
+
+.titik {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #d9f8ff;
+    box-shadow: 0 0 12px #a4edff;
+    animation: melayangTitik 9s ease-in-out infinite alternate;
+}
+
+.t1 { top: 20%; left: 32%; }
+.t2 { top: 38%; left: 75%; animation-delay: -3s; }
+.t3 { top: 70%; left: 32%; animation-delay: -5s; }
+.t4 { top: 55%; left: 17%; animation-delay: -2s; }
+.t5 { top: 85%; left: 87%; animation-delay: -6s; }
+
+
+
+/* ===== INTRO PEMBUKA ===== */
+
+.intro-fullscreen {
+    position: absolute;
+    z-index: 4;
+    top: 22px;
+    right: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    border: 1px solid rgba(188, 226, 255, 0.32);
+    border-radius: 2px;
+    background: rgba(6, 28, 54, 0.42);
+    color: rgba(235, 248, 255, 0.88);
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.intro-fullscreen:hover {
+    border-color: rgba(255, 230, 160, 0.75);
+    background: rgba(27, 74, 108, 0.55);
+    box-shadow: 0 0 20px rgba(115, 210, 255, 0.12);
+}
+.intro-fullscreen-ikon { font-size: 17px; line-height: 1; }
+@media (max-width: 600px) {
+    .intro-fullscreen { top: 14px; right: 14px; padding: 9px 10px; gap: 6px; letter-spacing: 1px; }
+    .intro-fullscreen-label { font-size: 9px; }
+}
+
+.intro-pembuka {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    overflow: hidden;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(76, 180, 230, 0.18), transparent 42%),
+        linear-gradient(135deg, rgba(4, 18, 42, 0.98), rgba(10, 49, 88, 0.98) 52%, rgba(5, 24, 52, 0.99));
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+.intro-pembuka.menghilang {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.intro-pembuka::before,
+.intro-pembuka::after {
+    content: "";
+    position: absolute;
+    width: min(68vw, 650px);
+    height: min(68vw, 650px);
+    border: 1px solid rgba(158, 224, 255, 0.12);
+    border-radius: 50%;
+    animation: orbitIntro 24s linear infinite;
+}
+.intro-pembuka::after {
+    width: min(48vw, 450px);
+    height: min(48vw, 450px);
+    border-color: rgba(255, 230, 160, 0.15);
+    animation-direction: reverse;
+    animation-duration: 18s;
+}
+.intro-konten {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+}
+.intro-aksen {
+    color: #ffe6a0;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 7px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: introMuncul 1s ease 0.25s forwards;
+}
+.intro-nama {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding: 0 12px 16px;
+    font-size: clamp(35px, 7vw, 76px);
+    font-weight: normal;
+    letter-spacing: clamp(1px, 0.45vw, 5px);
+    line-height: 1.25;
+    color: #f8fcff;
+    text-shadow: 0 0 24px rgba(124, 216, 255, 0.18);
+    opacity: 0;
+    animation: introNama 1.5s cubic-bezier(0.2, 0.75, 0.25, 1) 0.75s forwards;
+}
+.intro-nama::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #ffe6a0, #b8edff, transparent);
+    box-shadow: 0 0 16px rgba(157, 227, 255, 0.5);
+    animation: introGaris 1.2s ease 1.8s forwards;
+}
+.intro-kilau {
+    position: absolute;
+    top: 5%;
+    right: -20px;
+    color: #ffe6a0;
+    font-size: clamp(18px, 3vw, 29px);
+    opacity: 0;
+    animation: introBintang 1.2s ease 2.1s forwards, kedip 3s ease-in-out 3.3s infinite alternate;
+}
+.intro-subteks {
+    margin-top: 23px;
+    color: rgba(224, 242, 255, 0.7);
+    font: 12px Arial, sans-serif;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: introMuncul 1s ease 2s forwards;
+}
+.intro-tombol {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 52px;
+    padding: 15px 25px;
+    border: 1px solid rgba(255, 230, 160, 0.7);
+    border-radius: 2px;
+    background: rgba(7, 31, 61, 0.55);
+    color: #fff0bc;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 3px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: introTombol 0.9s ease 2.65s forwards;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.intro-tombol:hover {
+    background: rgba(42, 108, 151, 0.45);
+    box-shadow: 0 0 28px rgba(115, 210, 255, 0.16);
+    transform: translateY(-2px);
+}
+.intro-tombol .panah {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+.intro-tombol:hover .panah { transform: translateX(4px); }
+.intro-bintang {
+    position: absolute;
+    color: #ffe6a0;
+    opacity: 0;
+    animation: introBintang 1.3s ease forwards, kedip 4s ease-in-out 1.3s infinite alternate;
+}
+.intro-bintang.satu { top: 23%; left: 20%; font-size: 17px; animation-delay: 1.2s, 2.5s; }
+.intro-bintang.dua { top: 29%; right: 19%; font-size: 12px; animation-delay: 1.8s, 3.1s; }
+.intro-bintang.tiga { bottom: 24%; left: 27%; font-size: 13px; animation-delay: 2s, 3.3s; }
+.intro-bintang.empat { bottom: 20%; right: 25%; font-size: 19px; animation-delay: 1.5s, 2.8s; }
+@keyframes introMuncul {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes introNama {
+    from { opacity: 0; transform: translateY(18px); filter: blur(7px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes introGaris {
+    from { width: 0; }
+    to { width: min(82%, 430px); }
+}
+@keyframes introBintang {
+    0% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+    65% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+    100% { opacity: 0.75; transform: scale(1) rotate(0); }
+}
+@keyframes introTombol {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes orbitIntro {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(360deg) scale(1); }
+}
+@media (max-width: 600px) {
+    .intro-aksen { letter-spacing: 4px; }
+    .intro-subteks { letter-spacing: 2px; font-size: 10px; }
+    .intro-tombol { margin-top: 40px; padding: 14px 18px; letter-spacing: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .intro-pembuka *, .intro-pembuka::before, .intro-pembuka::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .intro-aksen, .intro-nama, .intro-subteks, .intro-tombol, .intro-bintang, .intro-kilau {
+        opacity: 1;
+        transform: none;
+    }
+    .intro-nama::after { width: min(82%, 430px); }
+}
+
+/* TRANSISI ANTARSLIDE */
+.slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(18px) scale(0.985);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.75s;
+}
+
+.slide.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide,
+    .kartu {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.bingkai {
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(255, 226, 155, 0.65);
+    pointer-events: none;
+}
+
+.bingkai:before,
+.bingkai:after {
+    content: "✦";
+    position: absolute;
+    color: #ffe7a0;
+    font-size: 19px;
+}
+
+.bingkai:before {
+    top: -11px;
+    left: -7px;
+}
+
+.bingkai:after {
+    bottom: -11px;
+    right: -7px;
+}
+
+.konten {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+    width: 100%;
+}
+
+.label {
+    color: #ffe6a0;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 27px;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 78px);
+    line-height: 1.15;
+    font-weight: normal;
+    color: #ffffff;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+}
+
+
+.judul-moderasi {
+    font-family: "HYWenHei", Georgia, serif;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 230, 160, .16),
+                 0 0 26px rgba(255, 214, 112, .12);
+    animation: judulCahaya 3.2s ease-in-out .35s both;
+    background: linear-gradient(110deg, #ffffff 0%, #ffffff 38%, #ffe6a0 49%, #ffffff 58%, #ffffff 100%);
+    background-size: 240% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+}
+@keyframes judulCahaya {
+    0% {
+        opacity: 0;
+        transform: translateY(14px);
+        background-position: 100% 0;
+        filter: blur(4px);
+    }
+    22% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        background-position: -100% 0;
+        filter: drop-shadow(0 0 8px rgba(255, 226, 145, .22));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .judul-moderasi { animation: none; background-position: 0 0; }
+}
+
+h2 {
+    font-size: clamp(28px, 4vw, 51px);
+    line-height: 1.25;
+    font-weight: normal;
+    color: #ffe6a0;
+    margin-bottom: 25px;
+}
+
+p {
+    font-family: Arial, sans-serif;
+    font-size: clamp(15px, 2vw, 20px);
+    line-height: 1.9;
+    color: #edf8ff;
+}
+
+.garis {
+    width: 110px;
+    height: 2px;
+    margin: 25px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffe6a0,
+        transparent
+    );
+    box-shadow: 0 0 15px rgba(255, 230, 160, 0.4);
+}
+
+.nomor {
+    position: absolute;
+    bottom: 32px;
+    left: 0;
+    right: 0;
+    font: 11px Arial, sans-serif;
+    color: #ffe6a0;
+    letter-spacing: 4px;
+}
+
+/* TOMBOL */
+
+.navigasi {
+    position: fixed;
+    z-index: 10;
+    right: 35px;
+    bottom: 25px;
+    display: flex;
+    gap: 9px;
+}
+
+button {
+    font-family: Arial, sans-serif;
+    background: rgba(8, 37, 72, 0.75);
+    color: #fff0bc;
+    border: 1px solid rgba(255, 230, 160, 0.75);
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d9c17f;
+    color: #102b4b;
+    transform: translateY(-2px);
+}
+
+/* ANIMASI */
+@keyframes gradasi {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes melayang {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(65px, 35px) scale(1.12); }
+    100% { transform: translate(-30px, 70px) scale(0.92); }
+}
+
+@keyframes kedip {
+    from { opacity: 0.25; }
+    to { opacity: 0.95; }
+}
+
+@keyframes naikTurun {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(15deg); }
+}
+
+@keyframes melayangTitik {
+    from { transform: translate(0, 0); opacity: 0.2; }
+    to { transform: translate(25px, -35px); opacity: 0.9; }
+}
+
+@keyframes masuk {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .slide { padding: 30px; }
+    .bingkai { inset: 10px; }
+    .navigasi { right: 15px; bottom: 15px; }
+    button { padding: 9px 10px; }
+}
+
+
+/* DAFTAR ISI: KARTU RINGKAS */
+.daftar-isi {
+    width: min(820px, 94%);
+    margin: 18px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.kartu {
+    width: 100%;
+    min-height: 104px;
+    padding: 14px 13px;
+    border-radius: 15px;
+    background: rgba(221, 244, 255, 0.94);
+    border: 1px solid rgba(255, 230, 160, 0.85);
+    box-shadow: 0 7px 22px rgba(0, 15, 40, 0.18);
+    color: #153b60;
+    text-align: left;
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+    animation: kartuMelayang 6s ease-in-out infinite;
+    transition: background 0.3s ease, box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.kartu:nth-child(2),
+.kartu:nth-child(5) { animation-delay: -1.5s; }
+
+.kartu:nth-child(3),
+.kartu:nth-child(6) { animation-delay: -3s; }
+
+.kartu:hover,
+.kartu:focus-visible {
+    background: #ffffff;
+    border-color: #ffe6a0;
+    box-shadow: 0 10px 28px rgba(255, 220, 130, 0.28);
+    outline: none;
+}
+
+.kartu-nomor {
+    color: #397ea8;
+    font: bold 17px Arial, sans-serif;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.kartu h3 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 5px;
+    color: #153b60;
+}
+
+.kartu p {
+    font: 12px/1.45 Arial, sans-serif;
+    color: #53718a;
+}
+
+.isi-materi {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.isi-materi p {
+    margin: 12px 0;
+}
+
+.isi-materi ul {
+    margin: 14px 0 0 24px;
+    font: 17px/1.8 Arial, sans-serif;
+    color: #edf8ff;
+}
+
+.keterangan {
+    margin-top: 20px;
+    font: 12px/1.6 Arial, sans-serif;
+    color: #cdeaff;
+    opacity: 0.9;
+}
+
+@keyframes kartuMelayang {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 700px) {
+    .slide { padding: 34px 24px 75px; }
+    .bingkai { inset: 10px; }
+    .daftar-isi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+    .kartu {
+        min-height: 94px;
+        padding: 11px;
+    }
+    .kartu h3 { font-size: 13px; }
+    .kartu p { font-size: 11px; }
+    .navigasi { right: 12px; bottom: 12px; gap: 6px; }
+    .navigasi button { padding: 9px 10px; font-size: 12px; }
+    .nomor { bottom: 16px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide, .kartu, .latar, .cahaya, .bintang, .titik {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.animasi-kucing video {
+    display: block;
+    width: 50%;
+    height: auto;
+    background: transparent;
+}
+
+/* ===== ALUR KARTU INTERAKTIF ===== */
+.alur-materi {
+    width: min(950px, 100%);
+    margin: 0 auto;
+}
+
+.alur-garis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto 26px;
+    width: 90%;
+    position: relative;
+}
+
+.alur-garis::before {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: rgba(255, 230, 160, .4);
+}
+
+.titik-alur {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.titik-alur span {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #779bbd;
+    color: #d7eaff;
+    background: #12345b;
+    font: 12px Arial, sans-serif;
+    transition: .35s ease;
+}
+
+.titik-alur.aktif span,
+.titik-alur.selesai span {
+    background: #ffe6a0;
+    color: #102b4b;
+    border-color: #ffe6a0;
+    box-shadow: 0 0 18px rgba(255,230,160,.5);
+}
+
+.kartu-area {
+    perspective: 1200px;
+    width: min(540px, 100%);
+    margin: 0 auto;
+}
+
+.kartu-balik {
+    display: grid;
+    width: 100%;
+    min-height: 250px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .7s cubic-bezier(.2,.75,.25,1);
+}
+
+.kartu-balik.terbalik {
+    transform: rotateY(180deg);
+}
+
+.sisi-kartu {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid rgba(255,230,160,.85);
+    border-radius: 20px;
+    padding: 27px;
+    background: linear-gradient(145deg,rgba(29,76,117,.97),rgba(8,31,61,.98));
+    box-shadow: 0 15px 45px rgba(0,0,0,.25);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+}
+
+.sisi-kartu.belakang {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg,rgba(21,64,96,.98),rgba(8,31,61,.99));
+}
+
+.sisi-kartu h3 {
+    color: #ffe6a0;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.sisi-kartu p {
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.nomor-kartu {
+    color: #ffe6a0;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 3px;
+}
+
+.kartu-kontrol {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.status-alur {
+    margin-top: 14px;
+    color: #cdeaff;
+    font: 12px/1.6 Arial, sans-serif;
+    text-align: center;
+}
+
+/* PANEL RANGKUMAN: MEMENUHI SLIDE, BUKAN KOTAK KECIL */
+.panel-alur {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    align-items: stretch;
+    justify-content: center;
+    padding: 24px 34px;
+    background: rgba(3,15,34,.94);
+    backdrop-filter: blur(9px);
+    overflow: auto;
+}
+
+.panel-alur.tampil { display: flex; }
+
+.isi-panel {
+    width: 100%;
+    max-width: 980px;
+    max-height: 100%;
+    overflow: auto;
+    padding: 28px 24px;
+    margin: auto;
+    text-align: center;
+    border: 1px solid #ffe6a0;
+    border-radius: 20px;
+    background: #102e52;
+    box-shadow: 0 15px 60px rgba(0,0,0,.4);
+}
+
+#panelRangkuman {
+    padding: 22px 28px;
+}
+
+#panelRangkuman .isi-panel {
+    max-width: none;
+    width: 100%;
+    min-height: 100%;
+    max-height: none;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 12px 10px;
+}
+
+#panelRangkuman .label { margin-bottom: 12px; }
+#panelRangkuman h2 { margin-bottom: 10px; font-size: clamp(26px, 3vw, 40px); }
+#panelRangkuman .isi-panel > p { font-size: 15px; }
+#panelRangkuman .rangkuman-garis { width: 100%; margin: 20px auto 22px; }
+#panelRangkuman .rangkuman-garis::before { left: 12.5%; right: 12.5%; background: #ffe6a0; }
+#panelRangkuman .rangkuman-garis .titik-alur { flex: 1; }
+#panelRangkuman .rangkuman-garis .titik-alur span { width: 38px; height: 38px; font-size: 13px; }
+
+.rangkuman-kartu {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 26px 0 18px;
+}
+
+.kartu-rangkuman {
+    min-width: 0;
+    min-height: 220px;
+    border: 1px solid rgba(255,230,160,.9);
+    border-radius: 16px;
+    background: linear-gradient(155deg, #214d73, #123252);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(75px) scale(.94);
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+}
+
+.kartu-rangkuman.muncul {
+    animation: kartuNaik .75s cubic-bezier(.2,.8,.25,1) forwards;
+}
+
+.kartu-rangkuman h3 {
+    color: #ffe6a0;
+    font-size: clamp(15px, 1.4vw, 21px);
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.kartu-rangkuman p {
+    font-size: clamp(12px, 1.05vw, 15px);
+    line-height: 1.65;
+}
+
+@keyframes kartuNaik {
+    0% { opacity: 0; transform: translateY(75px) scale(.94); }
+    65% { opacity: 1; transform: translateY(-7px) scale(1.01); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Kartu awal turun dan memudar ketika rangkuman masuk */
+.alur-materi.keluar .kartu-area {
+    animation: kartuTurun .55s ease forwards;
+}
+.alur-materi.keluar .kartu-kontrol,
+.alur-materi.keluar .status-alur {
+    animation: kartuTurun .45s ease forwards;
+}
+@keyframes kartuTurun {
+    to { opacity: 0; transform: translateY(70px) scale(.92); }
+}
+
+@media(max-width: 800px) {
+    #panelRangkuman { padding: 18px; }
+    .rangkuman-kartu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kartu-rangkuman { min-height: 170px; padding: 16px 12px; }
+}
+
+@media(max-width: 480px) {
+    .rangkuman-kartu { grid-template-columns: 1fr; }
+    .kartu-rangkuman { min-height: 140px; }
+    #panelRangkuman .isi-panel { justify-content: flex-start; }
+}
+/* Memakai animasi intro-nama untuk judul utama */
+.judul-utama {
+    margin-bottom: 25px;
+    font-size: clamp(28px, 5.2vw, 70px);
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Menyesuaikan ukuran nama intro saat menjadi judul */
+.judul-utama .intro-nama {
+    font-family: "HYWenHei", Georgia, serif;
+    font-size: inherit;
+    letter-spacing: 0;
+    padding: 0 12px 16px;
+}
+
+/* Garis intro tetap muncul di bawah judul */
+.judul-utama .intro-nama::after {
+    animation: introGaris 1.2s ease 1.8s forwards;
+}
+
+@media (max-width: 600px) {
+    .judul-utama {
+        font-size: clamp(22px, 5vw, 36px);
+    }
+}
+
+
+/* Judul memakai rangkaian animasi asli intro */
+.judul-utama .intro-nama {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+.judul-utama .intro-nama::after {
+    animation: none;
+    width: 0;
+}
+
+.judul-utama.animasi-ulang .intro-nama {
+    animation: judulMasuk 1.8s cubic-bezier(0.2, 0.75, 0.25, 1) 0.7s both;
+}
+
+@keyframes judulMasuk {
+    0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+        filter: blur(8px);
+        text-shadow: 0 0 0 transparent;
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.01);
+        filter: blur(0);
+        text-shadow:
+            0 0 12px rgba(124, 216, 255, 0.6),
+            0 0 30px rgba(124, 216, 255, 0.3);
+    }
+
+    75% {
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+        text-shadow: 0 0 18px rgba(124, 216, 255, 0.18);
+    }
+}
+.judul-utama.animasi-ulang .intro-nama::after {
+    animation: introGaris 1.2s ease 0.75s both;
+}
+
+
+.slide:first-of-type.animasi-isi .label {
+    animation: isiSlideMasuk 0.8s ease 0.15s forwards;
+}
+
+.slide:first-of-type.animasi-isi .garis,
+.slide:first-of-type.animasi-isi .konten > p {
+    animation: isiSlideMasuk 0.8s ease 1.05s forwards;
+}
+
+@keyframes isiSlideMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+.tombol-home {
+    position: absolute;
+    top: 28px;
+    left: 30px;
+    z-index: 100;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 220, 145, 0.55);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffe4a0;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.tombol-home svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tombol-home:hover {
+    background: rgba(255, 220, 145, 0.18);
+    border-color: #ffe4a0;
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(255, 220, 145, 0.2);
+}
+/* =================================
+   ROYAL SILVER GLASS CARD
+================================= */
+
+.daftar-isi .kartu {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: rgba(210, 225, 240, 0.13);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1.5px solid rgba(220, 230, 245, 0.35);
+    border-radius: 18px;
+
+    color: #f3f7ff;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.22),
+        0 8px 25px rgba(0,0,0,0.16);
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+/* Cahaya emas berputar di tepian */
+
+.daftar-isi .kartu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.8px;
+    border-radius: inherit;
+
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 230deg,
+        rgba(255, 218, 130, 0.2) 260deg,
+        #ffe7a6 290deg,
+        #c99b43 315deg,
+        transparent 350deg
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: putarEmas 5s linear infinite;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Kilau lembut di permukaan kartu */
+
+.daftar-isi .kartu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        125deg,
+        transparent 20%,
+        rgba(255,255,255,0.12) 45%,
+        transparent 65%
+    );
+
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Animasi perputaran emas */
+
+@keyframes putarEmas {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Ketika kursor diarahkan */
+
+.daftar-isi .kartu:hover {
+    transform: translateY(-8px) scale(1.025);
+
+    background: rgba(220, 235, 250, 0.23);
+
+    border-color: rgba(255, 225, 160, 0.75);
+
+    box-shadow:
+        0 0 12px rgba(255, 220, 145, 0.25),
+        0 0 30px rgba(255, 220, 145, 0.18),
+        inset 0 0 20px rgba(255,255,255,0.12);
+}
+
+.daftar-isi .kartu:hover::after {
+    transform: translateX(120%);
+}
+
+/* Nomor kartu */
+
+.daftar-isi .kartu .kartu-nomor {
+    color: #ffe0a0;
+    text-shadow: 0 0 12px rgba(255, 215, 130, 0.45);
+}
+
+/* Judul kartu */
+
+.daftar-isi .kartu h3 {
+    color: #f5f7ff;
+}
+
+/* Deskripsi kartu */
+
+.daftar-isi .kartu p {
+    color: rgba(230, 239, 250, 0.78);
+}
+
+
+/* ===== TATA LETAK MATERI: DUA KOLOM TANPA ANIMASI ===== */
+.materi-layout{
+    position:relative;
+    width:100%;
+    max-width:1120px;
+    min-height:min(68vh,560px);
+    margin:0 auto;
+}
+.materi-kepala{
+    position:absolute;
+    left:1%;
+    top:50%;
+    width:34%;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    transform:translateY(-50%);
+    z-index:2;
+}
+.materi-judul{
+    width:100%;
+    text-align:left;
+}
+.materi-judul .label{margin-bottom:20px}
+.materi-judul h2{
+    margin:0;
+    font-size:clamp(25px,3vw,39px);
+    line-height:1.3;
+}
+.materi-pembatas{
+    position:absolute;
+    left:calc(100% + 30px);
+    top:50%;
+    width:2px;
+    height:220px;
+    margin:0;
+    border-radius:99px;
+    background:linear-gradient(180deg,transparent,#d9ae5c 12%,#fff0b9 50%,#d9ae5c 88%,transparent);
+    box-shadow:0 0 10px rgba(255,220,145,.3);
+    transform:translateY(-50%);
+}
+.materi-isi{
+    position:absolute;
+    left:43%;
+    top:50%;
+    box-sizing:border-box;
+    width:53%;
+    max-height:66vh;
+    overflow-y:auto;
+    opacity:1;
+    transform:translateY(-46%);
+    pointer-events:auto;
+}
+.materi-isi p{
+    margin:0 0 18px;
+    line-height:1.85;
+    font-size:clamp(14px,1.5vw,19px);
+}
+@media(max-width:700px){
+    .materi-layout{min-height:62vh}
+    .materi-kepala{
+        position:relative;
+        left:auto;
+        top:auto;
+        width:100%;
+        max-width:96%;
+        margin:0 auto 26px;
+        align-items:center;
+        transform:none;
+    }
+    .materi-judul{text-align:center}
+    .materi-judul h2{font-size:clamp(22px,5vw,30px)}
+    .materi-pembatas{
+        position:relative;
+        left:auto;
+        top:auto;
+        width:75%;
+        height:2px;
+        margin:18px auto 0;
+        transform:none;
+    }
+    .materi-isi{
+        position:relative;
+        left:auto;
+        top:auto;
+        width:100%;
+        max-height:48vh;
+        transform:none;
+    }
+    .materi-isi p{font-size:14px}
+}
+
+/* ===== RANGKUMAN LIMA KARTU DALAM SATU BARIS ===== */
+.alur-materi {
+    width: min(1180px, 100%);
+    max-width: 1180px;
+    margin: 0 auto;
+}
+.alur-materi > p {
+    font-size: 15px;
+}
+#panelRangkuman,
+#panelSimpan,
+.kartu-area,
+.kartu-kontrol,
+.status-alur {
+    display: none !important;
+}
+.rangkuman-garis {
+    width: 100%;
+    margin: 24px auto 28px;
+}
+.rangkuman-garis::before {
+    left: 10%;
+    right: 10%;
+    background: #ffe6a0;
+}
+.rangkuman-garis .titik-alur {
+    flex: 1;
+}
+.rangkuman-garis .titik-alur span {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+.rangkuman-kartu {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 26px 0 12px;
+}
+.kartu-rangkuman {
+    min-width: 0;
+    min-height: 225px;
+    border: 1px solid rgba(255,230,160,.9);
+    border-radius: 16px;
+    background: linear-gradient(155deg, #214d73, #123252);
+    padding: 18px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(58px) scale(.96);
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+}
+.slide.active .kartu-rangkuman {
+    animation: kartuNaik .75s cubic-bezier(.2,.8,.25,1) both;
+}
+.slide.active .kartu-rangkuman:nth-child(1) { animation-delay: .12s; }
+.slide.active .kartu-rangkuman:nth-child(2) { animation-delay: .30s; }
+.slide.active .kartu-rangkuman:nth-child(3) { animation-delay: .48s; }
+.slide.active .kartu-rangkuman:nth-child(4) { animation-delay: .66s; }
+.slide.active .kartu-rangkuman:nth-child(5) { animation-delay: .84s; }
+.kartu-rangkuman h3 {
+    color: #ffe6a0;
+    font-size: clamp(14px, 1.2vw, 18px);
+    line-height: 1.35;
+    margin-bottom: 11px;
+}
+.kartu-rangkuman p {
+    font-size: clamp(11px, .92vw, 13px);
+    line-height: 1.58;
+}
+@media (max-width: 900px) {
+    .slide:has(.rangkuman-kartu) { overflow-y: auto; }
+    .rangkuman-kartu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kartu-rangkuman { min-height: 170px; }
+}
+@media (max-width: 520px) {
+    .rangkuman-kartu { grid-template-columns: 1fr; }
+    .kartu-rangkuman { min-height: 135px; }
+}
+
+
+/* DAFTAR ISI BARU: EMPAT BAGIAN UTAMA + SUBMENU TAFSIR */
+.daftar-isi-baru {
+    width: min(900px, 94%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    overflow: visible;
+}
+.daftar-isi-baru > .kartu,
+.kartu-menu-wrap {
+    min-width: 0;
+}
+.kartu-menu-wrap {
+    position: relative;
+    z-index: 3;
+}
+.kartu-menu-wrap:hover,
+.kartu-menu-wrap:focus-within {
+    z-index: 20;
+}
+.kartu-menu-wrap > .kartu {
+    display: block;
+    text-align: left;
+}
+.submenu-tafsir {
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 10px;
+    animation: masuk .28s ease both;
+}
+.kartu-menu-wrap:hover .submenu-tafsir,
+.kartu-menu-wrap:focus-within .submenu-tafsir,
+.kartu-menu-wrap.buka .submenu-tafsir {
+    display: grid;
+}
+.submenu-tafsir button {
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 225, 160, .62);
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(45, 91, 128, .96), rgba(20, 54, 88, .97));
+    color: #f5f7ff;
+    font: 600 13px Georgia, "Times New Roman", serif;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 12, 35, .2);
+    transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+.submenu-tafsir button:hover,
+.submenu-tafsir button:focus-visible {
+    transform: translateY(-2px);
+    border-color: #ffe6a0;
+    background: linear-gradient(135deg, rgba(68, 119, 153, .98), rgba(29, 70, 108, .98));
+    outline: none;
+}
+.submenu-tafsir button span {
+    display: inline-block;
+    margin-right: 7px;
+    color: #ffe0a0;
+    font: bold 11px Arial, sans-serif;
+}
+@media (max-width: 700px) {
+    .daftar-isi-baru { grid-template-columns: 1fr; }
+    .submenu-tafsir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* KHUSUS SLIDE KESIMPULAN: judul di atas, isi rapi di bawah */
+.slide.slide-kesimpulan {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 42px 56px 82px;
+    overflow-y: auto;
+}
+.slide.slide-kesimpulan > .konten {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+.slide.slide-kesimpulan > .konten > .label {
+    width: 100%;
+    margin: 0 0 8px;
+    text-align: center;
+}
+.slide.slide-kesimpulan > .konten > h2 {
+    width: 100%;
+    margin: 0 0 6px;
+    text-align: center;
+}
+.slide.slide-kesimpulan > .konten > .garis {
+    flex: 0 0 auto;
+    width: 145px;
+    height: 2px;
+    margin: 10px auto 18px;
+}
+.slide.slide-kesimpulan > .konten > .isi-materi {
+    box-sizing: border-box;
+    width: min(760px, 100%);
+    max-width: 760px;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+    padding: 0 18px 12px;
+    text-align: justify;
+}
+.slide.slide-kesimpulan > .konten > .isi-materi p {
+    margin: 0 auto 11px;
+    max-width: 100%;
+    font-size: clamp(13px, 1.05vw, 16px);
+    line-height: 1.55;
+    text-align: justify;
+    text-wrap: pretty;
+}
+@media (max-width: 700px) {
+    .slide.slide-kesimpulan { padding: 38px 20px 76px; }
+    .slide.slide-kesimpulan > .konten > .isi-materi { padding: 0 8px 10px; }
+    .slide.slide-kesimpulan > .konten > .isi-materi p { font-size: 13px; line-height: 1.5; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND ANIMASI -->
+<div class="latar">
+    <div class="cahaya satu"></div>
+    <div class="cahaya dua"></div>
+    <div class="cahaya tiga"></div>
+
+    <div class="partikel">
+        <span class="bintang b1">✦</span>
+        <span class="bintang b2">✧</span>
+        <span class="bintang b3">✦</span>
+        <span class="bintang b4">✧</span>
+        <span class="bintang b5">✦</span>
+        <span class="bintang b6">✧</span>
+        <span class="bintang b7">✦</span>
+        <span class="bintang b8">✧</span>
+
+        <span class="titik t1"></span>
+        <span class="titik t2"></span>
+        <span class="titik t3"></span>
+        <span class="titik t4"></span>
+        <span class="titik t5"></span>
+    </div>
+</div>
+
+
+<!-- INTRO PEMBUKA -->
+<div class="intro-pembuka" id="introPembuka" aria-label="Intro presentasi">
+    <span class="intro-bintang satu">✦</span>
+    <span class="intro-bintang dua">✧</span>
+    <span class="intro-bintang tiga">✧</span>
+    <span class="intro-bintang empat">✦</span>
+    <button class="intro-fullscreen" id="introFullscreenBtn" type="button" onclick="toggleIntroFullscreen()" aria-label="Aktifkan layar penuh" title="Layar penuh">
+    <span class="intro-fullscreen-ikon">⛶</span><span class="intro-fullscreen-label">FULLSCREEN</span>
+</button>
+    <div class="intro-konten">
+        <div class="intro-aksen">Sebuah Presentasi</div>
+        <h1 class="intro-nama">Ana Rohimatul Ulfa<span class="intro-kilau">✦</span></h1>
+        <p class="intro-subteks">Mempersembahkan</p>
+        <button class="intro-tombol" type="button" onclick="mulaiPresentasi()">
+            MULAI PRESENTASI <span class="panah">→</span>
+        </button>
+    </div>
+</div>
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">Kajian Tafsir Klasik</div>
+        <h1 class="judul-utama">
+            <span class="intro-nama">MODERASI BERAGAMA</span>
+        </h1>
+        <p style="margin-top:30px; color: #ffe7a0; font-size:45px;">
+            تفسير الجلالين
+        </p>
+    </div>
+    <div class="nomor">PRESENTASI · 01</div>
+</section>
+
+<!-- SLIDE 2: DAFTAR ISI -->
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">DAFTAR ISI</div>
+        <h2>Pembahasan</h2>
+        <div class="garis"></div>
+
+        <div class="daftar-isi daftar-isi-baru">
+            <button class="kartu" type="button" onclick="bukaBagian('Pengertian Moderasi Beragama')">
+                <div class="kartu-nomor">01</div>
+                <h3>Pengertian Moderasi Beragama</h3>
+                <p>Makna moderasi beragama.</p>
+            </button>
+
+            <button class="kartu" type="button" onclick="bukaBagian('Wujud Sikap Moderasi Beragama')">
+                <div class="kartu-nomor">02</div>
+                <h3>Wujud Sikap Moderasi Beragama</h3>
+                <p>Penerapan nilai moderasi dalam sikap sehari-hari.</p>
+            </button>
+
+            <div class="kartu-menu-wrap">
+                <button class="kartu kartu-tafsir" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleSubmenuTafsir(event, this)">
+                    <div class="kartu-nomor">03</div>
+                    <h3>Tafsir Jalalain</h3>
+                    <p>Arahkan kursor untuk memilih surah.</p>
+                </button>
+                <div class="submenu-tafsir" aria-label="Pilihan surah Tafsir Jalalain">
+                    <button type="button" onclick="bukaBagian('Tafsir Jalalain · Surah 01')"><span>01</span> Al-Baqarah</button>
+                    <button type="button" onclick="bukaBagian('Tafsir Jalalain · Surah 02')"><span>02</span> Al-Hujurat</button>
+                    <button type="button" onclick="bukaBagian('Tafsir Jalalain · Surah 03')"><span>03</span> Al-Mumtahanah</button>
+                    <button type="button" onclick="bukaBagian('Tafsir Jalalain · Surah 04')"><span>04</span> Al-Kafirun</button>
+                </div>
+            </div>
+
+            <button class="kartu" type="button" onclick="bukaBagian('Kesimpulan')">
+                <div class="kartu-nomor">04</div>
+                <h3>Kesimpulan</h3>
+                <p>Inti pembahasan.</p>
+            </button>
+        </div>
+        <div class="keterangan">Pilih bagian pembahasan. Arahkan kursor ke Tafsir Jalalain untuk memilih surah.</div>
+    </div>
+    <div class="nomor">PRESENTASI · 02</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5.5 9.5V21h13V9.5"></path>
+            <path d="M9.5 21v-7h5v7"></path>
+        </svg>
+    </button>
+</section>
+
+<!-- SLIDE 3: PENGERTIAN -->
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">Materi 01</div>
+        <h2>Pengertian Moderasi Beragama</h2>
+        <div class="garis"></div>
+        <div class="isi-materi">
+            <p>Secara bahasa, moderasi berasal dari kata moderatio yang berarti sedang, tidak berlebihan, dan tidak kekurangan. Dalam bahasa Arab, konsep ini disebut wasathiyah, yang artinya berada di posisi tengah, adil, dan seimbang.</p>
+            <p> Secara istilah, moderasi beragama adalah cara pandang, sikap, dan praktik beragama dalam kehidupan bersama dengan cara mengejawantahkan esensi ajaran agama—yang melindungi martabat kemanusiaan dan membangun kemaslahatan umum—berlandaskan prinsip adil, berimbang, dan menaati konstitusi sebagai kesepakatan berbangsa.</p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 03</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5.5 9.5V21h13V9.5"></path>
+            <path d="M9.5 21v-7h5v7"></path>
+        </svg>
+    </button>
+</section>
+
+
+<!-- SLIDE 4: RANGKUMAN PRINSIP MODERASI -->
+<section class="slide">
+    <div class="bingkai"></div>
+
+    <div class="konten alur-materi">
+        <div class="label">Materi 02</div>
+        <h2>Wujud Sikap Moderasi Beragama</h2>
+        <p>wujud sikap moderasi beragama dalam kehidupan bersama.</p>
+
+        <div class="alur-garis rangkuman-garis">
+            <div class="titik-alur selesai"><span>01</span></div>
+            <div class="titik-alur selesai"><span>02</span></div>
+            <div class="titik-alur selesai"><span>03</span></div>
+            <div class="titik-alur selesai"><span>04</span></div>
+            <div class="titik-alur selesai"><span>05</span></div>
+        </div>
+
+        <div class="rangkuman-kartu" id="rangkumanKartu">
+            <div class="kartu-rangkuman">
+                <h3>Seimbang dan Anti-Ekstrem</h3>
+                <p>Beragama secara proporsional; tidak kaku dan fanatik buta, namun juga tidak abai terhadap aturan agama</p>
+            </div>
+            <div class="kartu-rangkuman">
+                <h3>Tegas dalam Akidah, Terbuka dalam Sosial</h3>
+                <p>Memegang teguh batas keyakinan dan ibadah masing-masing, sekaligus ramah serta mau bekerja sama lintas agama dalam urusan kemasyarakatan.</p>
+            </div>
+            <div class="kartu-rangkuman">
+                <h3>Adil dan Objektif</h3>
+                <p>Memperlakukan setiap orang secara adil tanpa diskriminasi suku maupun agama</p>
+            </div>
+            <div class="kartu-rangkuman">
+                <h3>Menghargai Keragaman</h3>
+                <p> Menerima perbedaan sebagai kenyataan alamiah dan menjaga kerukunan tanpa paksaan</p>
+            </div>
+            <div class="kartu-rangkuman">
+                <h3>Santun dan Bijaksana</h3>
+                <p> Menyampaikan pendapat atau ajaran agama melalui cara yang damai, dialogis, serta menjauhi ujaran kebencian maupun kekerasan.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nomor">PRESENTASI · 04</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5.5 9.5V21h13V9.5"></path>
+            <path d="M9.5 21v-7h5v7"></path>
+        </svg>
+    </button>
+</section>
+
+
+<!-- SLIDE 6: TAFSIR JALALAIN -->
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">Tafsir Jalalain · Surah 01</div>
+        <h2>Surah Al-Baqarah ayat 143</h2>
+        <div class="garis"></div>
+        <div class="isi-materi">
+             <p> وَكَذٰلِكَ) كما هديناكم إليه (جَعَلْنٰكُمْ) ياأمة محمد (اُمَّةً وَّسَطًا) خيارا عدولا (لِّتَكُوْنُوْا 
+        شُهَدَاۤءَ عَلَى النَّاسِ) يوم القيامة أن رسلهم بلغتهم (وَيَكُوْنَ الرَّسُوْلُ عَلَيْكُمْ شَهِيْدًا ۗ) </p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 05</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5.5 9.5V21h13V9.5"></path>
+            <path d="M9.5 21v-7h5v7"></path>
+        </svg>
+    </button>
+</section>
+
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="isi-materi">
+            <p>اُمَّةً وَّسَطًا yang disebutkan adalah menggambarkan umat Islam sebagai umat yang adil, seimbang, dan berada di posisi tengah.</p>
+
+            <p>Maksudnya, dalam menjalani hidup dan beragama, kita tidak bersikap ekstrem atau tidak terlalu kaku hingga mudah menyalahkan atau memaksa orang lain, tapi juga tidak terlalu longgar sampai meremehkan aturan agama sendiri. Seseorang yang memiliki sifat ummatan wasathan mampu menyeimbangkan urusan ibadah dengan urusan dunia, menjaga keyakinannya dengan teguh, namun tetap bersikap adil, ramah, dan membawa kebaikan bagi siapa saja di sekitarnya.</p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 06</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5.5 9.5V21h13V9.5"></path>
+            <path d="M9.5 21v-7h5v7"></path>
+        </svg>
+    </button>
+</section>
+
+
+<!-- SLIDE 6: TAFSIR JALALAIN - AL-HUJURAT -->
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">Tafsir Jalalain · Surah 02</div>
+        <h2>Surah Al-Hujurat Ayat 13</h2>
+        <div class="garis"></div>
+        <div class="isi-materi">
+            <p> وَجَعَلْنٰكُمْ شُعُوْبًا وَّقَبَاۤىِٕلَ لِتَعَارَفُوْا ۚ اِنَّ اَكْرَمَكُمْ عِنْدَ اللّٰهِ اَتْقٰىكُمْ</p>
+            <p> "Dan Kami telah menjadikan kamu berbangsa-bangsa dan bersuku-suku agar kamu saling mengenal. Sesungguhnya yang paling mulia di antara kamu di sisi Allah ialah orang yang paling bertakwa."</p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 07</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.5 21v-7h5v7"></path></svg>
+    </button>
+</section>
+
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="isi-materi">
+            <p>ayat ini menyampaikan pesan bahwa seluruh umat manusia berasal dari nenek moyang yang sama (Adam dan Hawa), sehingga pada dasarnya semua manusia itu setara.</p>
+
+            <p>Allah sengaja menciptakan manusia dalam berbagai bangsa, suku, bahasa, dan latar belakang yang berbeda-beda bukan agar kita saling merendahkan, merasa paling unggul, atau bermusuhan. Sebaliknya, perbedaan itu diciptakan agar kita saling mengenal, berinteraksi, dan bekerja sama (ta'aruf). Di hadapan Tuhan, status suku, ras, atau jabatan seseorang tidak menentukan derajatnya—yang membedakan hanyalah kualitas ketakwaan dan kebaikan hatinya.</p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 08</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.5 21v-7h5v7"></path></svg>
+    </button>
+</section>
+
+<!-- SLIDE 7: TAFSIR JALALAIN - AL-MUMTAHANAH -->
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">Tafsir Jalalain · Surah 03</div>
+        <h2>Surah Al-Mumtahanah ayat 8</h2>
+        <div class="garis"></div>
+        <div class="isi-materi">
+            <p>لَا يَنْهٰىكُمُ اللّٰهُ عَنِ الَّذِيْنَ لَمْ يُقَاتِلُوْكُمْ فِى الدِّيْنِ وَلَمْ يُخْرِجُوْكُمْ مِّنْ دِيَارِكُمْ اَنْ تَبَرُّوْهُمْ وَتُقْسِطُوْٓا اِلَيْهِمْ ۗ </p>
+            <p>Allah tidak melarang kamu berbuat baik dan berlaku adil terhadap orang-orang yang tidak memerangimu dalam urusan agama dan tidak mengusir kamu dari kampung halamanmu. </p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 09</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.5 21v-7h5v7"></path></svg>
+    </button>
+</section>
+
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="isi-materi">
+            <p>Ayat ini menegaskan satu hal yang sangat sederhana dalam hidup bermasyarakat: beda keyakinan tidak menghalangi kita untuk berbuat baik.</p>
+
+            <p> Selama orang yang berbeda agama dengan kita tidak memusuhi, tidak mengganggu ibadah kita, dan tidak mengusir kita dari tempat tinggal kita, kita justru dibolehkan—bahkan dianjurkan—untuk memperlakukan mereka dengan baik (birr) dan adil (qisth). Artinya, dalam urusan sehari-hari seperti bertetangga, saling menolong saat ada musibah, bekerja sama, atau berdagang, kita tetap menjaga hubungan yang rukun dan manusiawi.</p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 10</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.5 21v-7h5v7"></path></svg>
+    </button>
+</section>
+
+<!-- SLIDE 8: TAFSIR JALALAIN - AL-KAFIRUN -->
+<section class="slide">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">Tafsir Jalalain · Surah 04</div>
+        <h2>Surah Al-Kafirun</h2>
+        <div class="garis"></div>
+        <div class="isi-materi">
+            <p class="keterangan">لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ</p>
+            <p><em>Untukmu agamamu dan untukku agamaku.</em></p>
+            <p>Ayat ini menegaskan batas yang jelas dalam kehidupan beragama: setiap orang memiliki keyakinan dan cara ibadahnya sendiri</p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 11</div>
+    <button class="tombol-home" onclick="kembaliDaftarIsi()" title="Kembali ke Daftar Isi" aria-label="Kembali ke Daftar Isi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V21h13V9.5"></path><path d="M9.5 21v-7h5v7"></path></svg>
+    </button>
+</section>
+
+<!-- SLIDE 9: KESIMPULAN -->
+<section class="slide slide-kesimpulan">
+    <div class="bingkai"></div>
+    <div class="konten">
+        <div class="label">Materi 04</div>
+        <h2>Kesimpulan</h2>
+        <div class="garis"></div>
+        <div class="isi-materi">
+            <p>moderasi beragama berarti bersikap adil dan seimbang dengan tetap berbuat baik dalam pergaulan sosial lintas perbedaan, namun tetap menjaga batas tegas dalam keyakinan dan ibadah.</p>
+
+                <p>Keempat ayat ini saling melengkapi sebagai satu kesatuan sikap:</p>
+                
+                <p>Bersikap adil dan seimbang (ummatan wasathan): Tidak kaku dan ekstrem, tetapi juga tidak abai atau berlebihan (QS. Al-Baqarah: 143).</p>
+                
+                <p>Menghargai perbedaan sebagai sarana saling mengenal: Keragaman suku dan latar belakang menjadi ruang untuk rukun dan bekerja sama, bukan saling merendahkan (QS. Al-Hujurat: 13).</p>
+                
+                <p>Menjaga kebaikan dan keadilan dalam kehidupan bersama: Selama hidup berdampingan secara damai, perbedaan agama tidak menghalangi kita untuk bertetangga baik, menolong, dan bersikap adil (QS. Al-Mumtahanah: 8).</p>
+                
+                <p>Memegang batas jelas dalam akidah dan ritual ibadah: Hidup rukun tidak berarti mencampuradukkan keyakinan atau ibadah; masing-masing tetap pada prinsip keyakinannya (QS. Al-Kafirun: 6).</p>
+        </div>
+    </div>
+    <div class="nomor">PRESENTASI · 12</div>
+</section>
+
+<!-- SLIDE 9: TERIMA KASIH -->
+<section class="slide">
+    <div class="bingkai"></div>
+
+    <div class="konten">
+        <div class="label">Akhir Presentasi</div>
+
+        <h1>Terima Kasih</h1>
+
+        <div class="garis"></div>
+        <div style="margin-top: 30px; color: #ffe7a0; font-size: 25px;">
+            ✦ ❋ ✦
+        </div>
+    </div>
+
+    <div class="animasi-kucing">
+        <video autoplay loop muted playsinline>
+            <source src="oddo.webm" type="video/webm">
+        </video>
+    </div>
+    
+<!-- NAVIGASI -->
+<div class="navigasi">
+    <button onclick="pindah(-1)">← Kembali</button>
+    <button onclick="pindah(1)">Lanjut →</button>
+    <button onclick="layarPenuh()">⛶</button>
+</div>
+
+<script>
+var slides = document.querySelectorAll(".slide");
+var sekarang = 0;
+var sedangBerpindah = false;
+
+
+/* ===== SISTEM MATERI DUA TAHAP ===== */
+var slideMateri = document.querySelectorAll(".slide");
+slideMateri.forEach(function(slide) {
+    /* Slide Kesimpulan memakai susunan khusus: judul di atas, isi di bawah. */
+    if (slide.classList.contains("slide-kesimpulan")) return;
+
+    var konten = slide.querySelector(".konten");
+    var isi = konten ? konten.querySelector(".isi-materi") : null;
+    if (!konten || !isi) return;
+    var label = konten.querySelector(".label");
+    var judul = konten.querySelector("h2");
+    var garis = konten.querySelector(".garis");
+    if (!judul) return;
+    slide.classList.add("materi-dua-tahap");
+    var layout = document.createElement("div"); layout.className = "materi-layout";
+    var kepala = document.createElement("div"); kepala.className = "materi-kepala";
+    var kolomJudul = document.createElement("div"); kolomJudul.className = "materi-judul";
+    var pembatas = document.createElement("div"); pembatas.className = "materi-pembatas";
+    var kolomIsi = document.createElement("div"); kolomIsi.className = "materi-isi";
+    if (label) kolomJudul.appendChild(label);
+    kolomJudul.appendChild(judul);
+    if (garis) garis.remove();
+    while (isi.firstChild) kolomIsi.appendChild(isi.firstChild);
+    isi.remove();
+    kepala.appendChild(kolomJudul);
+    kepala.appendChild(pembatas);
+    layout.appendChild(kepala);
+    layout.appendChild(kolomIsi);
+    konten.appendChild(layout);
+
+});
+
+var introAktif = true;
+
+function toggleIntroFullscreen() {
+    var tombol = document.getElementById("introFullscreenBtn");
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(function () {});
+        return;
+    }
+    var target = document.documentElement;
+    if (target.requestFullscreen) {
+        target.requestFullscreen().then(function () {
+            if (tombol) {
+                tombol.querySelector(".intro-fullscreen-label").textContent = "KELUAR FULLSCREEN";
+                tombol.setAttribute("aria-label", "Keluar dari layar penuh");
+            }
+        }).catch(function () {
+            // Browser menolak permintaan fullscreen; intro tetap bisa digunakan.
+        });
+    }
+}
+
+document.addEventListener("fullscreenchange", function () {
+    var tombol = document.getElementById("introFullscreenBtn");
+    if (!tombol) return;
+    var label = tombol.querySelector(".intro-fullscreen-label");
+    if (label) label.textContent = document.fullscreenElement ? "KELUAR FULLSCREEN" : "FULLSCREEN";
+    tombol.setAttribute("aria-label", document.fullscreenElement ? "Keluar dari layar penuh" : "Aktifkan layar penuh");
+});
+
+function mulaiPresentasi() {
+    var intro = document.getElementById("introPembuka");
+    if (!intro || !introAktif) return;
+
+    introAktif = false;
+
+    // Mulai animasi judul bersamaan dengan pudarnya intro.
+    var judul = document.querySelector(".judul-utama");
+
+    var slidePertama = document.querySelector(".slide");
+
+if (slidePertama) {
+    slidePertama.classList.remove("animasi-isi");
+
+    if (judul) {
+        judul.classList.remove("animasi-ulang");
+    }
+
+    void slidePertama.offsetWidth;
+
+    slidePertama.classList.add("animasi-isi");
+
+    if (judul) {
+        judul.classList.add("animasi-ulang");
+    }
+}
+    intro.classList.add("menghilang");
+
+    window.setTimeout(function () {
+        intro.style.display = "none";
+    }, 950);
+}
+
+function tampilkan(index) {
+    if (sedangBerpindah || index === sekarang) return;
+
+    sedangBerpindah = true;
+    slides[sekarang].classList.remove("active");
+
+sekarang = (index + slides.length) % slides.length;
+
+slides[sekarang].classList.add("active");
+
+
+    window.setTimeout(function () {
+        sedangBerpindah = false;
+    }, 680);
+}
+
+function pindah(arah) {
+    tampilkan(sekarang + arah);
+}
+
+function layarPenuh() {
+    var elemen = document.documentElement;
+
+    if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen();
+    } else if (elemen.requestFullscreen) {
+        elemen.requestFullscreen();
+    } else if (elemen.webkitRequestFullscreen) {
+        elemen.webkitRequestFullscreen();
+    }
+}
+
+document.addEventListener("keydown", function(e) {
+    if (introAktif && e.key !== "f" && e.key !== "F") {
+        e.preventDefault();
+        return;
+    }
+    if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        pindah(1);
+    }
+
+    if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        pindah(-1);
+    }
+
+    if (e.key === "Home") {
+        tampilkan(0);
+    }
+
+    if (e.key === "f" || e.key === "F") {
+        layarPenuh();
+    }
+
+    if (e.key === "Escape") {
+        /* Browser menangani keluar dari fullscreen. */
+    }
+});
+
+/* Rangkuman lima prinsip ditampilkan langsung pada slide 04.
+   Animasi kartu diatur oleh CSS saat slide tersebut aktif. */
+
+
+function toggleSubmenuTafsir(event, tombol) {
+    event.preventDefault();
+    var pembungkus = tombol.closest(".kartu-menu-wrap");
+    if (!pembungkus) return;
+    var terbuka = pembungkus.classList.toggle("buka");
+    tombol.setAttribute("aria-expanded", terbuka ? "true" : "false");
+}
+
+/* Pintasan daftar isi mencari slide berdasarkan isi, bukan nomor tetap.
+   Jadi tetap tepat walau jumlah slide tiap surah bertambah. */
+function bukaBagian(kunci) {
+    var tujuan = -1;
+    slides.forEach(function(slide, index) {
+        if (tujuan !== -1) return;
+        if (kunci === "Kesimpulan") {
+            if (slide.classList.contains("slide-kesimpulan")) tujuan = index;
+            return;
+        }
+        var label = slide.querySelector(".label");
+        var judul = slide.querySelector("h1, h2, h3");
+        var teksLabel = label ? label.textContent.trim() : "";
+        var teksJudul = judul ? judul.textContent.trim() : "";
+        if (teksLabel.indexOf(kunci) !== -1 || teksJudul.indexOf(kunci) !== -1) {
+            tujuan = index;
+        }
+    });
+    if (tujuan !== -1) tampilkan(tujuan);
+}
+
+function kembaliDaftarIsi() {
+    tampilkan(1);
+}
+</script>
+
+</body>
+</html>
